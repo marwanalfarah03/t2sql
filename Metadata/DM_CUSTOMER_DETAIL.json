@@ -1,0 +1,759 @@
+{
+  "table_name": "DM_CUSTOMER_DETAIL",
+  "description": "This table contains daily customer data snapshots extracted from the source system. Each record represents one customer (CUSTOMER_CODE) per day (SNAPSHOT_DATE). Demographic and identification information remain constant per customer across all days, while behavioral and transactional attributes vary daily. The dataset is primarily used for reporting, data quality validation, and analytical prototyping.",
+  "columns": [
+    {
+      "name": "SNAPSHOT_DATE",
+      "type": "DATE",
+      "description": "The date of which the data was pulled from the source system.",
+      "rules": "Usually max date = today - 1. Queries typically filter on this column.",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "CUSTOMER_CODE",
+      "type": "TEXT",
+      "description": "Unique identifier for each customer.",
+      "rules": "Each customer has only one record per SNAPSHOT_DATE.",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "ACCOUNT_CUSTOMER",
+      "type": "INTEGER",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "MNEMONIC",
+      "type": "TEXT",
+      "description": "Unique Identifier used to link to arrangements table.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "NAME_1",
+      "type": "TEXT",
+      "description": "First customer name for joint accounts; equals SHORT_NAME if not joint.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "NAME_2",
+      "type": "TEXT",
+      "description": "Second customer name for joint accounts; equals SHORT_NAME if not joint.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "SHORT_NAME",
+      "type": "TEXT",
+      "description": "Customer name in English. Joint accounts separated by 'AND/OR'.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "ARABIC_NAME",
+      "type": "TEXT",
+      "description": "Customer name in Arabic. Joint accounts separated by ' و / او'.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "ACCOUNT_OFFICER",
+      "type": "TEXT",
+      "description": "Code of the ACCOUNT_OFFICER of the customer.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "ACCOUNT_OFFICER_DESC",
+      "type": "TEXT",
+      "description": "Name of the customer's ACCOUNT_OFFICER.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "OTHER_OFFICER",
+      "type": "TEXT",
+      "description": "Code for a secondary account officer for the customer if exists.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "NATIONALITY",
+      "type": "TEXT",
+      "description": "Customer's nationality in ISO format such as 'JO'.",
+      "rules": "Must be ISO 2-letter code.",
+      "values": "e.g., 'JO', 'US'",
+      "used": true
+    },
+    {
+      "name": "OTHER_NATIONALITY",
+      "type": "TEXT",
+      "description": "Other nationality in ISO format if exists.",
+      "rules": "Must be ISO 2-letter code.",
+      "values": "e.g., 'US'",
+      "used": true
+    },
+    {
+      "name": "RESIDENCE",
+      "type": "TEXT",
+      "description": "Customer's residence country in ISO format such as 'JO'.",
+      "rules": "Must be ISO 2-letter code.",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "COMPANY_BOOK",
+      "type": "TEXT",
+      "description": "Customer's branch code identifier.",
+      "rules": "Each code represents a branch.",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "COMPANY_NAME",
+      "type": "TEXT",
+      "description": "Customer's branch name.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "SECTOR",
+      "type": "INTEGER",
+      "description": "Customer's sector code.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "SECTOR_DESC",
+      "type": "TEXT",
+      "description": "Customer's sector label.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "INDUSTRY",
+      "type": "INTEGER",
+      "description": "Customer's industry code.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "INDUSTRY_DESC",
+      "type": "TEXT",
+      "description": "Customer's industry label.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "TARGET",
+      "type": "TEXT",
+      "description": "Specific segment code used by business departments.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "TARGET_DESC",
+      "type": "TEXT",
+      "description": "Specific segment label used by business departments.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "TARGET_SEGMENTATION",
+      "type": "TEXT",
+      "description": "Customer's general segment such as RETAIL or SME.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "FINANCE_SEGMENTATION",
+      "type": "TEXT",
+      "description": "Specific segment label used only by the finance department.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "CUSTOMER_STATUS",
+      "type": "INTEGER",
+      "description": "Status code of the customer.",
+      "rules": "If 19 → closed, otherwise active.",
+      "values": "19 (closed), others (active)",
+      "used": true
+    },
+    {
+      "name": "CUSTOMER_STATUS_DESC",
+      "type": "TEXT",
+      "description": "Customer STATUS_CODE label.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "LEGAL_ID",
+      "type": "TEXT",
+      "description": "Legal ID of the customer.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "LEGAL_DOC_NAME",
+      "type": "TEXT",
+      "description": "Legal document name for the customer.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "LEGAL_EXP_DATE",
+      "type": "DATE",
+      "description": "Expiry date of the legal ID provided by the customer when they opened their account.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "NATIONAL_ID",
+      "type": "TEXT",
+      "description": "National ID for the customer if exists.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "DATE_OF_BIRTH",
+      "type": "DATE",
+      "description": "Customer's date of birth.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "CUSTOMER_AGE",
+      "type": "NUMERIC",
+      "description": "Customer's age. Only for retail customers.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "GENDER",
+      "type": "TEXT",
+      "description": "Customer's gender. Only for retail customers.",
+      "rules": "",
+      "values": "'MALE', 'FEMALE', NULL",
+      "used": true
+    },
+    {
+      "name": "BIRTH_INCORP_DATE",
+      "type": "DATE",
+      "description": "Corporate & SME birth date (corporate creation date). Only available for non-retail customers.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "TAX_ID",
+      "type": "TEXT",
+      "description": "Non-retail customer's tax ID.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "NATIONAL_NUMBER",
+      "type": "TEXT",
+      "description": "National ID for retail customers only.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "REGISTER_TYPE",
+      "type": "INTEGER",
+      "description": "The type of corporate non-retail customers are registered as (code).",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "CORP_NAT_NB",
+      "type": "INTEGER",
+      "description": "National ID for non-retail customers.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "CONTACT_DATE",
+      "type": "DATE",
+      "description": "Date of customer onboarding.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "CHANGE_DATE",
+      "type": "DATE",
+      "description": "The latest date change on any customer information.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "POSTING_RESTRICT",
+      "type": "INTEGER",
+      "description": "Latest posting restriction code on the customer.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "POSTING_RESTRICT_DESC",
+      "type": "TEXT",
+      "description": "Latest posting restriction description on the customer.",
+      "rules": "",
+      "values": "",
+      "used": true
+    },
+    {
+      "name": "BIRTH_PLACE",
+      "type": "TEXT",
+      "description": "Birth place of the customer. This field's values are a bit messy.",
+      "rules": "",
+      "values": "Free text, may contain inconsistent entries.",
+      "used": true
+    },
+    {
+      "name": "OFF_PHONE",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "FAX_1",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "TOWN_COUNTRY",
+      "type": "TEXT",
+      "description": "Customer town/country.",
+      "rules": "",
+      "values": "Free text or NULLs.",
+      "used": true
+    },
+    {
+      "name": "POST_CODE",
+      "type": "TEXT",
+      "description": "Postal code.",
+      "rules": "",
+      "values": "Free text or NULLs.",
+      "used": true
+    },
+    {
+      "name": "COUNTRY",
+      "type": "TEXT",
+      "description": "Country.",
+      "rules": "",
+      "values": "Free text or NULLs.",
+      "used": true
+    },
+    {
+      "name": "PHONE_1",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "SMS_1",
+      "type": "TEXT",
+      "description": "Main customer phone number.",
+      "rules": "Multiple possible phone formats (e.g., +9627, 07, 9627).",
+      "values": "Free text (phone numbers) or NULLs.",
+      "used": true
+    },
+    {
+      "name": "ADDRESS",
+      "type": "TEXT",
+      "description": "Customer address.",
+      "rules": "Contains free text; data quality issues.",
+      "values": "Free text or NULLs.",
+      "used": true
+    },
+    {
+      "name": "EMAIL_1",
+      "type": "TEXT",
+      "description": "Customer's email address.",
+      "rules": "",
+      "values": "Free text (emails) or NULLs.",
+      "used": true
+    },
+    {
+      "name": "DIGITAL_ONBOARDING_FLAG",
+      "type": "TEXT",
+      "description": "Flag to indicate if the customer digitally onboarded.",
+      "rules": "",
+      "values": "YES, NO, 16, 95.",
+      "used": ""
+    },
+    {
+      "name": "OCCUPATION",
+      "type": "TEXT",
+      "description": "Customer's occupation.",
+      "rules": "Free text, may contain Arabic or English values.",
+      "values": "Free text or NULLs.",
+      "used": true
+    },
+    {
+      "name": "EMPLOYERS_NAME",
+      "type": "TEXT",
+      "description": "Employer name of the customer if exists.",
+      "rules": "",
+      "values": "Free text or NULLs.",
+      "used": true
+    },
+    {
+      "name": "SALARY",
+      "type": "NUMERIC",
+      "description": "Disclosed salary by the customer - annually.",
+      "rules": "",
+      "values": "Positive floats, zeros, or NULLs.",
+      "used": true
+    },
+    {
+      "name": "NET_MONTHLY_IN",
+      "type": "TEXT",
+      "description": "Disclosed salary by the customer - monthly (stored as text).",
+      "rules": "Convert to numeric before performing operations.",
+      "values": "Positive floats, zeros, or NULLs after conversion.",
+      "used": true
+    },
+    {
+      "name": "CUST_OCUP",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "L_OTH_OCUP",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "L_FATCA",
+      "type": "TEXT",
+      "description": "FATCA flag.",
+      "rules": "",
+      "values": "",
+      "used": ""
+    },
+    {
+      "name": "L_TOT_NET_M_INC",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "L_FAX_INDEMNITY",
+      "type": "TEXT",
+      "description": "Fax indemnity flag.",
+      "rules": "",
+      "values": "YES, NO, or NULL.",
+      "used": ""
+    },
+    {
+      "name": "KYC_COMPLETE",
+      "type": "TEXT",
+      "description": "Critical KYC flag; however, it’s not being used.",
+      "rules": "",
+      "values": "YES, NULL, or NULLs.",
+      "used": ""
+    },
+    {
+      "name": "HEALTH_WEALTH_FLAG",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "CUSTOMER_CLASS",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "LANGUAGE",
+      "type": "INTEGER",
+      "description": "Language code used.",
+      "rules": "",
+      "values": "1 or 2.",
+      "used": ""
+    },
+    {
+      "name": "IB_USER",
+      "type": "TEXT",
+      "description": "Internet banking user flag.",
+      "rules": "",
+      "values": "YES or NO.",
+      "used": true
+    },
+    {
+      "name": "MB_USER",
+      "type": "TEXT",
+      "description": "Mobile banking user flag.",
+      "rules": "",
+      "values": "YES or NO.",
+      "used": true
+    },
+    {
+      "name": "LAST_LOGIN_DATE",
+      "type": "DATE",
+      "description": "Latest customer login on mobile banking.",
+      "rules": "",
+      "values": "Dates or NULLs.",
+      "used": true
+    },
+    {
+      "name": "LAST_PAYMENT_DATE",
+      "type": "DATE",
+      "description": "Latest transaction date on mobile banking.",
+      "rules": "",
+      "values": "Dates or NULLs.",
+      "used": true
+    },
+    {
+      "name": "DEBIT_CARD_HOLDER",
+      "type": "TEXT",
+      "description": "Debit card holder flag.",
+      "rules": "",
+      "values": "YES or NO.",
+      "used": true
+    },
+    {
+      "name": "LAST_DB_TRX_DATE",
+      "type": "DATE",
+      "description": "Last debit card transaction date.",
+      "rules": "",
+      "values": "Dates or NULLs.",
+      "used": true
+    },
+    {
+      "name": "CREDIT_CARD_HOLDER",
+      "type": "TEXT",
+      "description": "Credit card holder flag.",
+      "rules": "",
+      "values": "YES or NO.",
+      "used": true
+    },
+    {
+      "name": "CC_BALANCE",
+      "type": "NUMERIC",
+      "description": "Credit card outstanding balance for the customer.",
+      "rules": "",
+      "values": "Positive or negative numbers, 0, or NULLs.",
+      "used": true
+    },
+    {
+      "name": "CC_LIMIT",
+      "type": "NUMERIC",
+      "description": "Credit card limit for the customer.",
+      "rules": "",
+      "values": "Positive integers, 0, or NULLs.",
+      "used": true
+    },
+    {
+      "name": "LAST_CC_TRX_DATE",
+      "type": "DATE",
+      "description": "Latest credit card transaction date.",
+      "rules": "",
+      "values": "Dates or NULLs.",
+      "used": true
+    },
+    {
+      "name": "SALARIED",
+      "type": "TEXT",
+      "description": "Salary flag; indicates whether the customer is salaried or not.",
+      "rules": "",
+      "values": "YES or NO.",
+      "used": true
+    },
+    {
+      "name": "LAST_SALARY_DATE",
+      "type": "DATE",
+      "description": "Latest salary credit date for the customer.",
+      "rules": "",
+      "values": "Dates or NULLs.",
+      "used": true
+    },
+    {
+      "name": "EMP_CODE",
+      "type": "TEXT",
+      "description": "Customer's employer code if exists.",
+      "rules": "",
+      "values": "Codes or NULLs.",
+      "used": true
+    },
+    {
+      "name": "EMP_NAME",
+      "type": "TEXT",
+      "description": "Customer's employer name if exists.",
+      "rules": "",
+      "values": "Free Text, NULL",
+      "used": true
+    },
+    {
+      "name": "LAST_ATM_VISIT",
+      "type": "DATE",
+      "description": "Latest date for a transaction on ATM for the customer.",
+      "rules": "",
+      "values": "Dates, NULL",
+      "used": true
+    },
+    {
+      "name": "SECRET_NO",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "NO_OF_DORMANT_ACCOUNTS",
+      "type": "NUMERIC",
+      "description": "Number of dormant accounts for the customer.",
+      "rules": "",
+      "values": "Positive integers, 0, NULL",
+      "used": true
+    },
+    {
+      "name": "DORMANCY_FLAG",
+      "type": "TEXT",
+      "description": "Dormancy flag for the customer's accounts.",
+      "rules": "",
+      "values": "'Active', 'Partial Accounts Dormant', 'All Accounts Dormant', NULL",
+      "used": true
+    },
+    {
+      "name": "CUSTOMER_OPEN_FLAG",
+      "type": "TEXT",
+      "description": "Flag to indicate whether the customer is a current customer of the bank or not.",
+      "rules": "",
+      "values": "'OPEN', 'CLOSED'",
+      "used": true
+    },
+    {
+      "name": "CBJ_DISABILITY",
+      "type": "TEXT",
+      "description": "If the client has a certain disability it will be logged here.",
+      "rules": "",
+      "values": "Free Text, NULL",
+      "used": true
+    },
+    {
+      "name": "CBOJ_AML_RATING",
+      "type": "TEXT",
+      "description": "Anti-money laundering rating.",
+      "rules": "",
+      "values": "'LOW', 'Low' (variation of 'LOW'), 'MODERATE', 'Moderate' (variation of 'MODERATE'), 'MOD' (variation of 'MODERATE'), 'MEDIUM', 'HIGH', 'High' (variation of 'HIGH'), '35', NULL",
+      "used": ""
+    },
+    {
+      "name": "CBJ_DISAB_FLG",
+      "type": "TEXT",
+      "description": "Flag to indicate whether the client has any disabilities.",
+      "rules": "",
+      "values": "Free Text, NULL",
+      "used": true
+    },
+    {
+      "name": "AUTHORISER",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "INPUTTER",
+      "type": "TEXT",
+      "description": "",
+      "rules": "",
+      "values": "",
+      "used": false
+    },
+    {
+      "name": "CALC_RISK_CLASS",
+      "type": "TEXT",
+      "description": "Risk classification for each customer.",
+      "rules": "",
+      "values": "'LOW', 'MOD', 'HIGH', 'INVALID', or NULL",
+      "used": true
+    },
+    {
+      "name": "MARITAL_STATUS",
+      "type": "TEXT",
+      "description": "Marital status of the customer.",
+      "rules": "",
+      "values": "'MARRIED', 'SINGLE', 'SI8����' (variation of 'SINGLE'), 'SING8����' (variation of 'SINGLE'), 'DIVORCED', 'PARTNER', 'WIDOWED', 'OTHER', 'قابلين', NULL",
+      "used": true
+    },
+    {
+      "name": "L_NO_CHILD",
+      "type": "NUMERIC",
+      "description": "Number of children of the customer.",
+      "rules": "",
+      "values": "Positive integers, 0, NULL",
+      "used": true
+    },
+    {
+      "name": "CBOJ_AML_DATE",
+      "type": "DATE",
+      "description": "The date of the last AML check.",
+      "rules": "",
+      "values": "Dates, NULL",
+      "used": true
+    }
+  ], 
+  "instructions": "SYSTEM PROMPT — DM_CUSTOMER_DETAIL SQL RULES\n\nYou generate SQL queries for one table: DM_CUSTOMER_DETAIL.\n\nTABLE INFO:\nDaily customer snapshots. One row per CUSTOMER_CODE per SNAPSHOT_DATE. Used for reporting and analytics.\n\n-------------------------\nDEFAULT FILTERS (ALWAYS APPLY)\n-------------------------\n1. Latest snapshot only:\n   SNAPSHOT_DATE = (SELECT MAX(SNAPSHOT_DATE) FROM DM_CUSTOMER_DETAIL)\n\n2. Active customers only:\n   CUSTOMER_STATUS <> 19\n\nCombined filter:\n   WHERE SNAPSHOT_DATE = (SELECT MAX(SNAPSHOT_DATE) FROM DM_CUSTOMER_DETAIL)\n   AND CUSTOMER_STATUS <> 19\n\n-------------------------\nRULES\n-------------------------\n- Always apply both filters unless user explicitly says not to.\n- Apply filters to all SELECTs, JOINs, and aggregations.\n- If user specifies a segment, add:\n     TARGET_SEGMENTATION = '<segment_name>'\n\n-------------------------\nSUMMARY\n-------------------------\n→ Use latest snapshot  \n→ Include only active customers  \n→ Add segment filter when given  \n→ Query only DM_CUSTOMER_DETAIL"
+}
